@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Details | Alf's Auto Mechanic &amp; Sales</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>try{var _t=localStorage.getItem('alf-theme');if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-hamburger" id="navOpen" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">Alf's Auto Mechanic &amp; Sales</a>
+    <div class="theme-switcher" aria-label="Select theme">
+      <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+      <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+      <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <button class="nav-close-btn" id="navClose" aria-label="Close menu">✕</button>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cars.html">Showroom</a></li>
+      <li><a href="book-repair.html">Apply Online</a></li>
+      <li><a href="book-repair.html">Get Pre-Qualified</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li class="nav-theme-row">
+        <span class="nav-theme-row-label">Theme</span>
+        <div class="nav-theme-row-btns">
+          <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+          <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+          <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </div>
+</nav>
+
+<!-- CONTENT (rendered by JS) -->
+<div id="pageContent"></div>
+
+<!-- INQUIRY MODAL -->
+<div class="modal-overlay" id="inquiryModal">
+  <div class="modal-box modal-box-sm">
+    <button class="modal-close" onclick="document.getElementById('inquiryModal').classList.remove('active')">✕</button>
+    <div class="modal-body">
+      <h2 class="modal-title" id="inquiryTitle">Request Info</h2>
+      <!-- Formspree: replace FORM_ID with your form ID from formspree.io/forms -->
+      <form class="inquiry-form" action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="handleInquiry(event)">
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email" required />
+        <input type="tel" placeholder="Phone" required />
+        <textarea rows="3" placeholder="Message (optional)"></textarea>
+        <button type="submit">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading">Get In Touch</p>
+        <p class="footer-link" style="line-height:1.55;margin-bottom:12px;">📍 556 Hawthorne Ave,<br>Newark, NJ 07112</p>
+        <a href="tel:+19739813578" class="footer-link">📞 (973) 981-3578</a>
+        <a href="mailto:alfsautomechanic@gmail.com" class="footer-link">✉️ alfsautomechanic@gmail.com</a>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="cars.html" class="footer-link">Showroom</a>
+        <a href="book-repair.html" class="footer-link">Apply Online</a>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="contact.html" class="footer-link">Contact Us</a>
+      </div>
+      <div>
+        <p class="footer-heading">Hours We're Open</p>
+        <p class="footer-hours"><strong>Mon – Sat:</strong><br>9:00 AM – 7:00 PM</p>
+        <p class="footer-hours"><strong>Sun:</strong><br>By Appointment Only</p>
+      </div>
+      <div>
+        <p class="footer-heading">Follow Along</p>
+        <a href="https://www.instagram.com/alfsautomechanic" target="_blank" rel="noreferrer" class="footer-link">📸 Instagram<br><small>@alfsautomechanic</small></a>
+        <a href="https://www.tiktok.com/@alfs.auto.mechani" target="_blank" rel="noreferrer" class="footer-link" style="margin-top:12px;">🎵 TikTok<br><small>@alfs.auto.mechanic</small></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alf's Auto Mechanic &amp; Sales LLC</span>
+      <span>|</span>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  // ── Nav ──────────────────────────────────────────────────
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+  const navBtn = document.getElementById('navOpen');
+  function openNav() { navLinks.classList.add('open'); navOverlay.classList.add('active'); navBtn.classList.add('open'); }
+  function closeNav() { navLinks.classList.remove('open'); navOverlay.classList.remove('active'); navBtn.classList.remove('open'); }
+  navBtn.addEventListener('click', () => navLinks.classList.contains('open') ? closeNav() : openNav());
+  navOverlay.addEventListener('click', closeNav);
+
+  // ── Car detail ───────────────────────────────────────────
+  const carId = parseInt(new URLSearchParams(window.location.search).get('id'));
+  const car = carInventory.find(c => c.id === carId);
+  const content = document.getElementById('pageContent');
+
+  if (!car) {
+    content.innerHTML = `
+      <div class="car-notfound" style="padding-top:72px;">
+        <p>Vehicle not found.</p>
+        <a href="cars.html">← Back to Inventory</a>
+      </div>`;
+  } else {
+    document.title = `${car.year} ${car.make} ${car.model} | Alf's Auto`;
+    document.getElementById('inquiryTitle').textContent = `Inquire: ${car.make} ${car.model}`;
+
+    const total = car.images.length;
+
+    content.innerHTML = `
+      <div class="car-detail">
+        <div class="car-detail-gallery" id="gallery">
+          <button class="car-detail-back" onclick="history.back()">‹ Back</button>
+          <img class="car-detail-main-img" id="mainImg" src="${car.images[0]}" alt="${car.make} ${car.model}" />
+          ${total > 1 ? `
+            <button class="gallery-arrow gallery-arrow-left" onclick="goTo(currentIdx - 1)" aria-label="Previous">‹</button>
+            <button class="gallery-arrow gallery-arrow-right" onclick="goTo(currentIdx + 1)" aria-label="Next">›</button>
+            <div class="gallery-counter" id="galCounter">1 / ${total}</div>
+          ` : ''}
+        </div>
+
+        ${total > 1 ? `
+        <div class="gallery-thumbs" id="thumbStrip">
+          ${car.images.map((src, i) => `
+            <button class="gallery-thumb${i===0?' active':''}" onclick="goTo(${i})" aria-label="View photo ${i+1}" id="thumb${i}">
+              <img src="${src}" alt="Photo ${i+1}" loading="lazy" />
+            </button>`).join('')}
+        </div>` : ''}
+
+        <div class="car-detail-info">
+          <div class="car-detail-name-row">
+            <h1 class="car-detail-name">${car.make} ${car.model}</h1>
+            <p class="car-detail-price">$${car.price.toLocaleString()}</p>
+          </div>
+          <div class="car-detail-specs">
+            <div class="car-detail-spec">
+              <span class="spec-label">Year</span>
+              <span class="spec-value">${car.year}</span>
+            </div>
+            <div class="car-detail-spec">
+              <span class="spec-label">Transmission</span>
+              <span class="spec-value">${car.transmission}</span>
+            </div>
+            <div class="car-detail-spec">
+              <span class="spec-label">Fuel</span>
+              <span class="spec-value">${car.fuel}</span>
+            </div>
+            <div class="car-detail-spec">
+              <span class="spec-label">Mileage</span>
+              <span class="spec-value">${car.mileage.toLocaleString()} mi</span>
+            </div>
+          </div>
+          <p class="car-detail-note">
+            Questions about this vehicle? Call us at <a href="tel:+19739813578">+1 (973) 981-3578</a> or use the button below.
+          </p>
+        </div>
+      </div>
+
+      <div class="car-detail-cta-bar">
+        <a href="tel:+19739813578" class="cta-call">📞 Call Now</a>
+        <button class="cta-inquire" onclick="document.getElementById('inquiryModal').classList.add('active')">Request Info</button>
+      </div>`;
+
+    // Gallery logic
+    let currentIdx = 0;
+    window.goTo = function(i) {
+      currentIdx = ((i % total) + total) % total;
+      document.getElementById('mainImg').src = car.images[currentIdx];
+      if (document.getElementById('galCounter')) {
+        document.getElementById('galCounter').textContent = `${currentIdx + 1} / ${total}`;
+      }
+      // Update thumbs
+      car.images.forEach((_, j) => {
+        const t = document.getElementById(`thumb${j}`);
+        if (t) t.classList.toggle('active', j === currentIdx);
+        if (j === currentIdx && t) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      });
+    };
+
+    // Touch swipe
+    let touchStartX = null;
+    const gallery = document.getElementById('gallery');
+    if (gallery) {
+      gallery.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      gallery.addEventListener('touchend', e => {
+        if (touchStartX === null) return;
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) goTo(diff > 0 ? currentIdx + 1 : currentIdx - 1);
+        touchStartX = null;
+      });
+    }
+  }
+
+  document.getElementById('inquiryModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+
+  function handleInquiry(e) {
+    e.preventDefault();
+    alert('Thank you! We will contact you soon.');
+    document.getElementById('inquiryModal').classList.remove('active');
+    e.target.reset();
+  }
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

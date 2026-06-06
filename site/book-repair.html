@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Repair | Alf's Auto Mechanic &amp; Sales</title>
+  <meta name="description" content="Schedule auto repair service or apply for financing at Alf's Auto in Newark, NJ." />
+  <link rel="stylesheet" href="style.css" />
+  <script>try{var _t=localStorage.getItem('alf-theme');if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-hamburger" id="navOpen" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">Alf's Auto Mechanic &amp; Sales</a>
+    <div class="theme-switcher" aria-label="Select theme">
+      <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+      <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+      <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <button class="nav-close-btn" id="navClose" aria-label="Close menu">✕</button>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cars.html">Showroom</a></li>
+      <li><a href="book-repair.html">Apply Online</a></li>
+      <li><a href="book-repair.html">Get Pre-Qualified</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li class="nav-theme-row">
+        <span class="nav-theme-row-label">Theme</span>
+        <div class="nav-theme-row-btns">
+          <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+          <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+          <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </div>
+</nav>
+
+<!-- BOOK PAGE -->
+<div class="book-page">
+  <div class="book-inner">
+    <div class="book-banner">
+      <img src="images/auto-shops/repair-vehicle.jpg" alt="Vehicle Repair" loading="lazy" />
+    </div>
+
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Book a Repair</span>
+    </nav>
+
+    <h1 class="book-title">Book a Repair</h1>
+    <p class="book-subtitle">Pick what you need, fill in your info, and we'll reach out to confirm. For urgent stuff — just call us at (973) 981-3578.</p>
+
+    <div class="book-grid">
+
+      <!-- Form -->
+      <div>
+        <div class="book-form-card" id="bookFormCard">
+          <h2>Service Request</h2>
+          <!-- Formspree: replace FORM_ID with your form ID from formspree.io/forms -->
+          <form action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="handleBooking(event)">
+            <div>
+              <label class="form-label">Vehicle (Make &amp; Model)</label>
+              <input type="text" name="vehicle" placeholder="e.g., Honda Civic" required class="form-input" />
+            </div>
+            <div class="book-2col">
+              <div>
+                <label class="form-label">Year</label>
+                <input type="number" name="year" placeholder="Year" required class="form-input" />
+              </div>
+              <div>
+                <label class="form-label">Phone</label>
+                <input type="tel" name="phone" placeholder="We'll call to confirm" required class="form-input" />
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Select Services</label>
+              <div class="services-checklist">
+                <label><input type="checkbox" name="services" value="Oil Change" /><span>Oil Change</span></label>
+                <label><input type="checkbox" name="services" value="Brake Service" /><span>Brake Service</span></label>
+                <label><input type="checkbox" name="services" value="Tires &amp; Wheels" /><span>Tires &amp; Wheels</span></label>
+                <label><input type="checkbox" name="services" value="Exhaust / Muffler" /><span>Exhaust / Muffler</span></label>
+                <label><input type="checkbox" name="services" value="Diagnostics" /><span>Diagnostics</span></label>
+                <label><input type="checkbox" name="services" value="Air Conditioning" /><span>Air Conditioning</span></label>
+                <label><input type="checkbox" name="services" value="Transmission" /><span>Transmission</span></label>
+                <label><input type="checkbox" name="services" value="General Maintenance" /><span>General Maintenance</span></label>
+              </div>
+            </div>
+            <div class="book-2col">
+              <div>
+                <label class="form-label">Date</label>
+                <input type="date" name="date" required class="form-input" style="color-scheme:dark;" />
+              </div>
+              <div>
+                <label class="form-label">Time</label>
+                <input type="time" name="time" required class="form-input" style="color-scheme:dark;" />
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Notes (optional)</label>
+              <textarea name="notes" placeholder="Any details that might help..." rows="3" class="form-input"></textarea>
+            </div>
+            <button type="submit" class="form-btn">Request Appointment</button>
+          </form>
+        </div>
+
+        <!-- Success state -->
+        <div class="book-success" id="bookSuccess">
+          <div class="book-success-icon">✅</div>
+          <h2>Request received.</h2>
+          <p>We'll call to confirm your appointment.</p>
+          <button onclick="resetBooking()">Book Another</button>
+        </div>
+      </div>
+
+      <!-- Aside -->
+      <aside class="book-aside">
+        <div>
+          <h3>Need it faster?</h3>
+          <a href="tel:+19739813578">📞 (973) 981-3578</a>
+        </div>
+        <div>
+          <p class="book-aside-label">What We Do</p>
+          <div class="book-aside-services">
+            <span class="book-aside-service">Oil Changes &amp; Fluids</span>
+            <span class="book-aside-service">Brake Pads &amp; Rotors</span>
+            <span class="book-aside-service">Tires, Wheels &amp; Alignment</span>
+            <span class="book-aside-service">Exhaust &amp; Muffler</span>
+            <span class="book-aside-service">A/C Service</span>
+            <span class="book-aside-service">Check Engine &amp; Diagnostics</span>
+            <span class="book-aside-service">Transmission &amp; Drivetrain</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading">Get In Touch</p>
+        <p class="footer-link" style="line-height:1.55;margin-bottom:12px;">📍 556 Hawthorne Ave,<br>Newark, NJ 07112</p>
+        <a href="tel:+19739813578" class="footer-link">📞 (973) 981-3578</a>
+        <a href="mailto:alfsautomechanic@gmail.com" class="footer-link">✉️ alfsautomechanic@gmail.com</a>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="cars.html" class="footer-link">Showroom</a>
+        <a href="book-repair.html" class="footer-link">Apply Online</a>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="contact.html" class="footer-link">Contact Us</a>
+      </div>
+      <div>
+        <p class="footer-heading">Hours We're Open</p>
+        <p class="footer-hours"><strong>Mon – Sat:</strong><br>9:00 AM – 7:00 PM</p>
+        <p class="footer-hours"><strong>Sun:</strong><br>By Appointment Only</p>
+      </div>
+      <div>
+        <p class="footer-heading">Follow Along</p>
+        <a href="https://www.instagram.com/alfsautomechanic" target="_blank" rel="noreferrer" class="footer-link">📸 Instagram<br><small>@alfsautomechanic</small></a>
+        <a href="https://www.tiktok.com/@alfs.auto.mechani" target="_blank" rel="noreferrer" class="footer-link" style="margin-top:12px;">🎵 TikTok<br><small>@alfs.auto.mechanic</small></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alf's Auto Mechanic &amp; Sales LLC</span>
+      <span>|</span>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+19739813578" class="float-call">📞 Call Now</a>
+
+<script>
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+  const navBtn = document.getElementById('navOpen');
+  function openNav() { navLinks.classList.add('open'); navOverlay.classList.add('active'); navBtn.classList.add('open'); }
+  function closeNav() { navLinks.classList.remove('open'); navOverlay.classList.remove('active'); navBtn.classList.remove('open'); }
+  navBtn.addEventListener('click', () => navLinks.classList.contains('open') ? closeNav() : openNav());
+  navOverlay.addEventListener('click', closeNav);
+
+  function handleBooking(e) {
+    e.preventDefault();
+    document.getElementById('bookFormCard').style.display = 'none';
+    document.getElementById('bookSuccess').classList.add('active');
+  }
+
+  function resetBooking() {
+    document.getElementById('bookFormCard').style.display = 'flex';
+    document.getElementById('bookSuccess').classList.remove('active');
+    document.querySelector('#bookFormCard form').reset();
+  }
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

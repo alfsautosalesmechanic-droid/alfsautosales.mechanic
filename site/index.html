@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alf's Auto Mechanic &amp; Sales | Newark, NJ</title>
+  <meta name="description" content="Used cars and auto repair in Newark, NJ. Quality vehicles, honest service, flexible financing." />
+  <link rel="stylesheet" href="style.css" />
+  <script>try{var _t=localStorage.getItem('alf-theme');if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-hamburger" id="navOpen" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">Alf's Auto Mechanic &amp; Sales</a>
+    <div class="theme-switcher" aria-label="Select theme">
+      <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+      <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+      <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <button class="nav-close-btn" id="navClose" aria-label="Close menu">✕</button>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cars.html">Showroom</a></li>
+      <li><a href="book-repair.html">Apply Online</a></li>
+      <li><a href="book-repair.html">Get Pre-Qualified</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li class="nav-theme-row">
+        <span class="nav-theme-row-label">Theme</span>
+        <div class="nav-theme-row-btns">
+          <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+          <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+          <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section" id="heroSection">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">Find your next ride right here in Newark</p>
+    <h1 class="hero-title">Cars You Can<br>Count On</h1>
+    <a href="cars.html" class="hero-cta">→ See What's Available</a>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<section class="search-bar">
+  <div class="search-bar-inner">
+    <select class="search-select" id="searchYear">
+      <option value="">SELECT YEAR</option>
+    </select>
+    <select class="search-select" id="searchMake">
+      <option value="">SELECT MAKE</option>
+    </select>
+    <select class="search-select" id="searchModel" disabled>
+      <option value="">SELECT MODEL</option>
+    </select>
+    <button class="search-btn" id="searchBtn">SEARCH INVENTORY</button>
+  </div>
+</section>
+
+<!-- QUICK ACTIONS -->
+<section class="quick-actions hidden">
+  <div class="quick-actions-inner">
+    <div class="qa-card">
+      <div class="qa-card-img-wrap">
+        <img src="images/sedan.webp" alt="Browse Our Lot" class="qa-card-img" loading="lazy" />
+      </div>
+      <div class="qa-card-body">
+        <h3 class="qa-card-title">Browse Our Lot</h3>
+        <p class="qa-card-text">Tell us what you're after and we'll point you in the right direction. We carry a rotating stock of clean, checked-out vehicles across different budgets and styles.</p>
+        <a href="cars.html" class="qa-card-link">View Inventory →</a>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-card-img-wrap">
+        <img src="images/autosic.png" alt="Get Financed Today" class="qa-card-img" loading="lazy" />
+      </div>
+      <div class="qa-card-body">
+        <h3 class="qa-card-title">Get Financed Today</h3>
+        <p class="qa-card-text">Credit not perfect? Doesn't matter — we work with lenders who deal with all kinds of situations. First-timers, rebuilders, or solid scores, we'll find something that fits.</p>
+        <a href="book-repair.html" class="qa-card-link">See Financing Options →</a>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-card-img-wrap">
+        <img src="images/carss.jpg" alt="Book a Test Drive" class="qa-card-img" loading="lazy" />
+      </div>
+      <div class="qa-card-body">
+        <h3 class="qa-card-title">Book a Test Drive</h3>
+        <p class="qa-card-text">Nothing beats sitting behind the wheel before you decide. Stop by or call ahead and one of our guys will walk you through it, no pressure.</p>
+        <a href="contact.html" class="qa-card-link">Set Up a Visit →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP BY VEHICLE TYPE -->
+<section class="vtype-section hidden">
+  <div class="vtype-inner">
+    <h2 class="vtype-heading">Shop By <strong>VEHICLE TYPE</strong></h2>
+    <div class="vtype-scroll">
+      <a href="cars.html" class="vtype-card"><img src="images/coupe.webp" alt="Coupe" loading="lazy" /><span>Coupe</span></a>
+      <a href="cars.html" class="vtype-card"><img src="images/pickup.webp" alt="Pickup" loading="lazy" /><span>Pickup</span></a>
+      <a href="cars.html" class="vtype-card"><img src="images/hatchback.webp" alt="Hatchback" loading="lazy" /><span>Hatchback</span></a>
+      <a href="cars.html" class="vtype-card"><img src="images/convertible.webp" alt="Convertible" loading="lazy" /><span>Convertible</span></a>
+      <a href="cars.html" class="vtype-card"><img src="images/sedan.webp" alt="Sedan" loading="lazy" /><span>Sedan</span></a>
+      <a href="cars.html" class="vtype-card"><img src="images/suv.webp" alt="SUV" loading="lazy" /><span>SUV</span></a>
+    </div>
+    <div class="vtype-all"><a href="cars.html">View All →</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section hidden" id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      <img src="images/auto-shops/autoshops3104652133909756595.JPG" alt="Alf's Auto shop" loading="lazy" />
+    </div>
+    <div>
+      <h2 class="about-name">Alf's Auto Mechanic &amp; Sales</h2>
+      <p class="about-sub">Used Cars &amp; Auto Service in Newark, NJ</p>
+      <div class="about-bullets">
+        <div class="about-bullet">
+          <span class="about-dot">•</span>
+          <span class="about-text">We've been helping Newark drivers find solid used cars without the runaround. Every vehicle on our lot goes through a full mechanical check before it goes up for sale.</span>
+        </div>
+        <div class="about-bullet">
+          <span class="about-dot">•</span>
+          <span class="about-text">Our connections with local lenders mean we can usually get a deal done even when other places say no. We work with your situation, not against it.</span>
+        </div>
+        <div class="about-bullet">
+          <span class="about-dot">•</span>
+          <span class="about-text">On top of sales, we do full auto service — so you're not just buying a car, you're getting a shop you can come back to when something needs attention.</span>
+        </div>
+      </div>
+      <a href="cars.html" class="about-link">Explore More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED VEHICLES -->
+<section class="featured-section hidden">
+  <div class="featured-inner">
+    <div class="featured-header">
+      <h2 class="featured-title">What's On The Lot</h2>
+      <div class="carousel-arrows">
+        <button class="carousel-arrow" id="carouselPrev" aria-label="Previous">‹</button>
+        <button class="carousel-arrow" id="carouselNext" aria-label="Next">›</button>
+      </div>
+    </div>
+    <div class="carousel-track" id="carouselTrack"></div>
+  </div>
+</section>
+
+<!-- PRE-APPROVAL -->
+<section class="preapproval-section hidden">
+  <div class="preapproval-inner">
+    <div class="phone-mockup">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <img src="images/pre-qualify.png" alt="Get Pre-Qualified" />
+          <img src="images/carloan.jpg" alt="Car Loan" />
+        </div>
+        <div class="phone-home-bar"></div>
+      </div>
+    </div>
+    <div>
+      <p class="preapproval-label">SHOP WITH CONFIDENCE</p>
+      <h2 class="preapproval-title">Don't Spend More Time<br>Than You Have To</h2>
+      <div class="preapproval-cards">
+        <div class="preapproval-card">
+          <span class="preapproval-icon">📋</span>
+          <h4 class="preapproval-card-title">How Buying From Us Works</h4>
+          <p class="preapproval-card-text">Come in, pick a car you like, and we'll handle the rest. We keep the paperwork simple and the conversation honest. No bait-and-switch, just real cars at real prices.</p>
+          <a href="book-repair.html" class="preapproval-cta">GET PRE-APPROVED NOW</a>
+        </div>
+        <div class="preapproval-card">
+          <span class="preapproval-icon">🚘</span>
+          <h4 class="preapproval-card-title">Come Take It for a Spin</h4>
+          <p class="preapproval-card-text">The only way to really know if a car is right for you is to get in and drive it. Our team is low-key and helpful — they'll answer your questions straight.</p>
+          <a href="contact.html" class="preapproval-cta">SCHEDULE A TEST DRIVE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading">Get In Touch</p>
+        <p class="footer-link" style="line-height:1.55;margin-bottom:12px;">📍 556 Hawthorne Ave,<br>Newark, NJ 07112</p>
+        <a href="tel:+19739813578" class="footer-link">📞 (973) 981-3578</a>
+        <a href="mailto:alfsautomechanic@gmail.com" class="footer-link">✉️ alfsautomechanic@gmail.com</a>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="cars.html" class="footer-link">Showroom</a>
+        <a href="book-repair.html" class="footer-link">Apply Online</a>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="#about" class="footer-link">About Us</a>
+        <a href="contact.html" class="footer-link">Contact Us</a>
+      </div>
+      <div>
+        <p class="footer-heading">Hours We're Open</p>
+        <p class="footer-hours"><strong>Mon – Sat:</strong><br>9:00 AM – 7:00 PM</p>
+        <p class="footer-hours"><strong>Sun:</strong><br>By Appointment Only</p>
+      </div>
+      <div>
+        <p class="footer-heading">Follow Along</p>
+        <a href="https://www.instagram.com/alfsautomechanic" target="_blank" rel="noreferrer" class="footer-link">
+          📸 Instagram<br><small>@alfsautomechanic</small>
+        </a>
+        <a href="https://www.tiktok.com/@alfs.auto.mechani" target="_blank" rel="noreferrer" class="footer-link" style="margin-top:12px;">
+          🎵 TikTok<br><small>@alfs.auto.mechanic</small>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alf's Auto Mechanic &amp; Sales LLC</span>
+      <span>|</span>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+19739813578" class="float-call">📞 Call Now</a>
+
+<script src="data.js"></script>
+<script>
+  // ── Nav ──────────────────────────────────────────────────
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+  const navBtn = document.getElementById('navOpen');
+  function openNav() {
+    navLinks.classList.add('open');
+    navOverlay.classList.add('active');
+    navBtn.classList.add('open');
+  }
+  function closeNav() {
+    navLinks.classList.remove('open');
+    navOverlay.classList.remove('active');
+    navBtn.classList.remove('open');
+  }
+  navBtn.addEventListener('click', () => navLinks.classList.contains('open') ? closeNav() : openNav());
+  navOverlay.addEventListener('click', closeNav);
+
+  // ── Hero cycling w/ zoom animation ───────────────────────
+  const heroImages = autoShopImages.filter(s => s.includes('autoshops')).slice(0, 4);
+  let heroIdx = 0;
+  const heroBg = document.getElementById('heroBg');
+  function setHero(idx) {
+    heroBg.style.backgroundImage = `url(${heroImages[idx]})`;
+    heroBg.style.animation = 'none';
+    heroBg.offsetHeight; // reflow to restart animation
+    heroBg.style.animation = 'heroZoom 1.4s cubic-bezier(0.22,1,0.36,1) forwards';
+  }
+  setHero(0);
+  if (heroImages.length > 1) {
+    setInterval(() => {
+      heroIdx = (heroIdx + 1) % heroImages.length;
+      setHero(heroIdx);
+    }, 6000);
+  }
+
+  // ── Scroll reveal (IntersectionObserver) ─────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+
+  // ── Search bar ───────────────────────────────────────────
+  const years  = [...new Set(carInventory.map(c => c.year))].sort((a,b) => b - a);
+  const makes  = [...new Set(carInventory.map(c => c.make))].sort();
+  const selYear  = document.getElementById('searchYear');
+  const selMake  = document.getElementById('searchMake');
+  const selModel = document.getElementById('searchModel');
+
+  years.forEach(y => selYear.add(new Option(y, y)));
+  makes.forEach(m => selMake.add(new Option(m, m)));
+
+  selMake.addEventListener('change', () => {
+    selModel.innerHTML = '<option value="">SELECT MODEL</option>';
+    if (selMake.value) {
+      const models = [...new Set(carInventory.filter(c => c.make === selMake.value).map(c => c.model))].sort();
+      models.forEach(m => selModel.add(new Option(m, m)));
+      selModel.disabled = false;
+      selModel.style.opacity = '1';
+    } else {
+      selModel.disabled = true;
+      selModel.style.opacity = '0.5';
+    }
+  });
+  selModel.style.opacity = '0.5';
+
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    const params = new URLSearchParams();
+    if (selYear.value)  params.set('year',  selYear.value);
+    if (selMake.value)  params.set('make',  selMake.value);
+    if (selModel.value) params.set('model', selModel.value);
+    window.location.href = 'cars.html' + (params.toString() ? '?' + params.toString() : '');
+  });
+
+  // ── Featured carousel ────────────────────────────────────
+  const track = document.getElementById('carouselTrack');
+  carInventory.forEach(car => {
+    const link = document.createElement('a');
+    link.href = `car.html?id=${car.id}`;
+    link.className = 'featured-car-card';
+    link.innerHTML = `
+      <div class="featured-car-img-wrap">
+        <img src="${car.images[0]}" alt="${car.year} ${car.make} ${car.model}" class="featured-car-img" loading="lazy" />
+      </div>
+      <div class="featured-car-body">
+        <div class="featured-car-name">${car.year} ${car.make} ${car.model}</div>
+        <div class="featured-car-meta">${car.mileage.toLocaleString()} mi &nbsp;·&nbsp; ${car.transmission}</div>
+        <div class="featured-car-price">$${car.price.toLocaleString()}</div>
+      </div>`;
+    track.appendChild(link);
+  });
+  document.getElementById('carouselPrev').addEventListener('click', () => track.scrollBy({ left: -320, behavior: 'smooth' }));
+  document.getElementById('carouselNext').addEventListener('click', () => track.scrollBy({ left:  320, behavior: 'smooth' }));
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

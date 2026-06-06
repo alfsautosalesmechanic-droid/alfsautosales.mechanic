@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Alf's Auto Mechanic &amp; Sales</title>
+  <meta name="description" content="Contact Alf's Auto Mechanic & Sales in Newark, NJ. Call (973) 981-3578 or send a message online." />
+  <link rel="stylesheet" href="style.css" />
+  <script>try{var _t=localStorage.getItem('alf-theme');if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-hamburger" id="navOpen" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">Alf's Auto Mechanic &amp; Sales</a>
+    <div class="theme-switcher" aria-label="Select theme">
+      <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+      <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+      <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <button class="nav-close-btn" id="navClose" aria-label="Close menu">✕</button>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cars.html">Showroom</a></li>
+      <li><a href="book-repair.html">Apply Online</a></li>
+      <li><a href="book-repair.html">Get Pre-Qualified</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li class="nav-theme-row">
+        <span class="nav-theme-row-label">Theme</span>
+        <div class="nav-theme-row-btns">
+          <button class="theme-btn theme-btn--dark" data-t="" title="Dark" aria-label="Dark theme"></button>
+          <button class="theme-btn theme-btn--blue" data-t="blue" title="Midnight Blue" aria-label="Midnight blue theme"></button>
+          <button class="theme-btn theme-btn--blush" data-t="blush" title="Blush White" aria-label="Blush white theme"></button>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </div>
+</nav>
+
+<!-- CONTACT PAGE -->
+<div class="contact-page">
+  <div class="contact-inner">
+    <h1 class="page-title" style="margin-bottom:36px;">Contact Us</h1>
+
+    <div class="contact-grid">
+
+      <!-- Info column -->
+      <div class="contact-info">
+        <div>
+          <p class="info-label">Phone</p>
+          <a href="tel:+19739813578" class="info-value">(973) 981-3578</a>
+          <p class="info-note">Mon–Fri 8AM–6PM · Sat 9AM–4PM</p>
+        </div>
+        <div>
+          <p class="info-label">Email</p>
+          <a href="mailto:alfsautomechanic@gmail.com" class="info-value" style="font-size:0.95rem;word-break:break-all;">alfsautomechanic@gmail.com</a>
+          <p class="info-note">We get back to everyone, usually same day</p>
+        </div>
+        <div>
+          <p class="info-label">Location</p>
+          <p class="info-value" style="pointer-events:none;">556 Hawthorne Ave</p>
+          <p style="color:var(--txt-2);font-size:0.95rem;margin-bottom:8px;">Newark, NJ 07112</p>
+        </div>
+        <div>
+          <p class="info-label">Hours</p>
+          <p style="color:var(--txt-3);font-size:0.9rem;margin-bottom:4px;">Mon – Fri: 8:00 AM – 6:00 PM</p>
+          <p style="color:var(--txt-3);font-size:0.9rem;margin-bottom:4px;">Saturday: 9:00 AM – 4:00 PM</p>
+          <p style="color:var(--txt-6);font-size:0.9rem;">Sunday: Closed</p>
+        </div>
+        <div class="info-social">
+          <p class="info-label">Follow Us</p>
+          <a href="https://www.instagram.com/alfsautomechanic" target="_blank" rel="noreferrer">📸 @alfsautomechanic</a>
+          <a href="https://www.tiktok.com/@alfs.auto.mechani" target="_blank" rel="noreferrer">🎵 @alfs.auto.mechani</a>
+        </div>
+      </div>
+
+      <!-- Form column -->
+      <div class="contact-form-card">
+        <h2>Send a Message</h2>
+
+        <div class="contact-success" id="contactSuccess">
+          <div class="contact-success-icon">✅</div>
+          <p class="contact-success-head">Got it — thanks.</p>
+          <p class="contact-success-sub">We'll get back to you shortly.</p>
+          <button onclick="resetContact()">Send another</button>
+        </div>
+
+        <!-- Formspree: replace FORM_ID with your form ID from formspree.io/forms -->
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="handleContact(event)">
+          <div>
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" required placeholder="Your name" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label">Email</label>
+            <input type="email" name="email" required placeholder="your@email.com" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label">Phone</label>
+            <input type="tel" name="phone" placeholder="(optional)" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label">Subject</label>
+            <input type="text" name="subject" required placeholder="What's this about?" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label">Message</label>
+            <textarea name="message" required rows="5" placeholder="Whatever you need to know..." class="form-input"></textarea>
+          </div>
+          <button type="submit" class="form-btn">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading">Get In Touch</p>
+        <p class="footer-link" style="line-height:1.55;margin-bottom:12px;">📍 556 Hawthorne Ave,<br>Newark, NJ 07112</p>
+        <a href="tel:+19739813578" class="footer-link">📞 (973) 981-3578</a>
+        <a href="mailto:alfsautomechanic@gmail.com" class="footer-link">✉️ alfsautomechanic@gmail.com</a>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="cars.html" class="footer-link">Showroom</a>
+        <a href="book-repair.html" class="footer-link">Apply Online</a>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="contact.html" class="footer-link">Contact Us</a>
+      </div>
+      <div>
+        <p class="footer-heading">Hours We're Open</p>
+        <p class="footer-hours"><strong>Mon – Sat:</strong><br>9:00 AM – 7:00 PM</p>
+        <p class="footer-hours"><strong>Sun:</strong><br>By Appointment Only</p>
+      </div>
+      <div>
+        <p class="footer-heading">Follow Along</p>
+        <a href="https://www.instagram.com/alfsautomechanic" target="_blank" rel="noreferrer" class="footer-link">📸 Instagram<br><small>@alfsautomechanic</small></a>
+        <a href="https://www.tiktok.com/@alfs.auto.mechani" target="_blank" rel="noreferrer" class="footer-link" style="margin-top:12px;">🎵 TikTok<br><small>@alfs.auto.mechanic</small></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alf's Auto Mechanic &amp; Sales LLC</span>
+      <span>|</span>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+19739813578" class="float-call">📞 Call Now</a>
+
+<script>
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+  const navBtn = document.getElementById('navOpen');
+  function openNav() { navLinks.classList.add('open'); navOverlay.classList.add('active'); navBtn.classList.add('open'); }
+  function closeNav() { navLinks.classList.remove('open'); navOverlay.classList.remove('active'); navBtn.classList.remove('open'); }
+  navBtn.addEventListener('click', () => navLinks.classList.contains('open') ? closeNav() : openNav());
+  navOverlay.addEventListener('click', closeNav);
+
+  function handleContact(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('contactSuccess').classList.add('active');
+  }
+
+  function resetContact() {
+    document.getElementById('contactForm').reset();
+    document.getElementById('contactForm').style.display = 'flex';
+    document.getElementById('contactSuccess').classList.remove('active');
+  }
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

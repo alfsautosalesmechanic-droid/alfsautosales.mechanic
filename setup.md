@@ -1,4 +1,4 @@
-SONOAAC — Setup Instructions
+SNC — Setup Instructions
 
 This folder contains the full source code for **Alf's Auto Mechanic & Sales** website.
 Follow the steps below to get it running on your machine and push it to GitHub.
